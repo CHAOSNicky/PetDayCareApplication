@@ -17,24 +17,24 @@ public class DayCareService {
 
     public String checkIn(long dogId) {
         if (dayCare.isDogCheckedIn(dogId)) {
-            throw new DogAlreadyCheckedInException("model.Dog already checked in");
+            throw new DogAlreadyCheckedInException("Dog already checked in");
         }
 
         Dog dog = dayCare.findRegisteredDog(dogId);
         if (dog == null) {
-            throw new DogNotFoundException("model.Dog Not Registered in the system");
+            throw new DogNotFoundException("Dog Not Registered in the system");
         }
         dayCare.addToCheckin(dog);
-        return "model.Dog CheckedIn Successfully";
+        return "Dog CheckedIn Successfully";
     }
 
     public String checkOut(long dogId) {
         if (dayCare.findRegisteredDog(dogId) == null) {
-            throw new DogNotFoundException("model.Dog Not Registered in the system");
+            throw new DogNotFoundException("Dog Not Registered in the system");
         }
         Dog dog = dayCare.processCheckOut(dogId);
         if (dog == null) {
-            throw new DogNotCheckedInException("model.Dog was not checked in");
+            throw new DogNotCheckedInException("Dog was not checked in");
         }
         StringBuilder sb = new StringBuilder("\n--- " + dog.getName() + "'S DAILY REPORT ---\n");
         for(Activity a : dog.getActivity()){
@@ -45,15 +45,15 @@ public class DayCareService {
     }
 
     public String logActivity(long dogId, ActivityType type, long staffId, String notes) {
-        Dog dog = dayCare.getCheckedInDogs().get(dogId);
+        Dog dog = dayCare.findCheckedInDog(dogId);
         Staff staff = dayCare.findStaff(staffId);
-        if (dog == null) throw new DogNotCheckedInException("model.Dog was not checked in");
-        if (staff == null) throw new RuntimeException("model.Staff ID invalid!");
+        if (dog == null) throw new DogNotCheckedInException("Dog was not checked in");
+        if (staff == null) throw new RuntimeException("Staff ID invalid!");
         dog.addActivity(new Activity(type, LocalDateTime.now(), notes, staff));
         return "Logged " + type + " for " + dog.getName();
     }
 
-    public void generateReport(Dog dog) {
+    public void generateReport(long dogId) {
 
     }
 }

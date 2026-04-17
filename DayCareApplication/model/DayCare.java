@@ -25,6 +25,8 @@ public class DayCare{
         return this.dogs.get(dogId);
     }
 
+    public Dog findCheckedInDog(long dogId){ return this.getCheckedInDogs().get(dogId); }
+
     public void addToCheckin(Dog dog){
         this.checkedInDogs.put(dog.getDogId(), dog);
     }
